@@ -8,7 +8,7 @@ const pageTitle = title ? `${title} — ${site.title}` : site.title;
 const path = Astro.url.pathname;
 const canonical = Astro.site ? new URL(path, Astro.site).href : undefined;
 const socialImage = image && Astro.site ? new URL(image, Astro.site).href : undefined;
-const nav = [ { href: '/gallery/', label: 'Gallery' }, { href: '/about/', label: 'About' }, { href: '/contact/', label: 'Contact' } ];
+const nav = [ { href: '/gallery/', label: 'Gallery' }, { href: '/posters/', label: 'Posters' }, { href: '/about/', label: 'About' }, { href: '/contact/', label: 'Contact' } ];
 ---
 <!doctype html>
 <html lang="en">

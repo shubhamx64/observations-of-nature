@@ -1,0 +1,15 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ArtworkCard from '../components/ArtworkCard.astro';
+import { getArtworks } from '../lib/artwork';
+const posters = (await getArtworks()).filter(art => art.data.category === 'Posters');
+const cardSizes = '(min-width: 1600px) 680px, (min-width: 1000px) 45vw, (min-width: 560px) 46vw, 92vw';
+---
+<Layout title="Posters">
+  <section class="wrap gallery-section">
+    <header class="page-heading"><p class="eyebrow">The collection</p><h1>Posters</h1></header>
+    <div class="artwork-grid" id="gallery-grid">{posters.map((artwork, index) => <ArtworkCard artwork={artwork} index={index} eager={index < 2} headingLevel="h2" sizes={cardSizes} />)}</div>
+    {posters.length === 0 && <p>The first posters will be shared here soon.</p>}
+    {posters.some(a => a.data.provisionalTitle) && <p class="catalogue-note">The collection is being catalogued. Some titles are descriptive working titles.</p>}
+  </section>
+</Layout>
